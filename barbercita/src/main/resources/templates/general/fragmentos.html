@@ -13,8 +13,7 @@
 
 
 <!-- Fragmento #2 define el encabezado de las paginas: logo y menu del prototipo de Figma -->
-<!-- La Persona 1 agrega aqui el menu segun el rol (HU-02) -->
-<!-- Persona 1: el menu cambia si el usuario inicio sesion y segun su rol -->
+<!-- Un solo menu para todos: con sec:authorize cada rol ve solo sus opciones (como en clase) -->
 <header th:fragment="header" class="encabezado pt-3 pb-2">
     <div class="container text-center">
         <a th:href="@{/}"><img th:src="@{/img/logo.png}" alt="Navaja Barber Studio" class="logo"/></a>
@@ -25,15 +24,22 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarCollapse">
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link" th:href="@{/}">[[#{plantilla.inicio}]]</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/nosotros}">[[#{plantilla.nosotros}]]</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/servicios}">[[#{plantilla.servicios}]]</a></li>
-                    <!-- Mis citas solo para clientes (o para invitar a iniciar sesion) -->
+
+                    <!-- Menu del cliente (o de quien no ha iniciado sesion) -->
+                    <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/nosotros}">[[#{plantilla.nosotros}]]</a></li>
+                    <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/servicios}">[[#{plantilla.servicios}]]</a></li>
                     <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/cliente/citas}">[[#{plantilla.miscitas}]]</a></li>
-                    <!-- Opcion solo para el administrador -->
-                    <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/admin/servicio/listado}">[[#{plantilla.admin}]]</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">[[#{plantilla.contacto}]]</a></li>
+                    <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/contacto}">[[#{plantilla.contacto}]]</a></li>
+
+                    <!-- Menu del barbero -->
+                    <li class="nav-item" sec:authorize="hasRole('BARBERO')"><a class="nav-link" th:href="@{/barbero/agenda}">[[#{plantilla.miagenda}]]</a></li>
+
+                    <!-- Menu del administrador -->
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/admin/servicio/listado}">[[#{plantilla.servicios}]]</a></li>
+
                     <!-- Si no ha iniciado sesion se muestra el enlace al login -->
                     <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/login}">[[#{plantilla.iniciarSesion}]]</a></li>
+
                     <!-- Si ya inicio sesion se muestra su nombre y la opcion de salir -->
                     <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
@@ -54,6 +60,7 @@
                             </li>
                         </ul>
                     </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
                             <i class="fa-solid fa-globe"></i></a>
@@ -67,7 +74,6 @@
         </nav>
     </div>
 </header>
-
 
 
 <!-- Fragmento #3 define el footer de las paginas -->
