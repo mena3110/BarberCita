@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos ::head}" ></head>
+    <body class="fondo-reserva">
+        <header th:replace="~{general/fragmentos ::header}" ></header>
+
+        <!-- HU-04: escribir la contrasena nueva desde el enlace del correo -->
+        <section class="container py-5">
+            <div class="contenedor-login mx-auto">
+                <h2 class="titulo text-white mb-4">[[#{recuperar.titulo}]] <span class="text-dark">[[#{recuperar.titulo2}]]</span></h2>
+                <div class="panel-reserva panel-login row g-0">
+                    <div th:replace="~{recuperar/fragmentos :: enfoque}"></div>
+                    <div th:replace="~{recuperar/fragmentos :: nueva}"></div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}" ></section>
+        <footer th:replace="~{general/fragmentos ::footer}" ></footer>
+    </body>
+</html>

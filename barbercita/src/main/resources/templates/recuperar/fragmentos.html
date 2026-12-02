@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Fragmentos recuperar</title>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <!-- HU-04: columna izquierda con la foto, igual que el login -->
+        <div th:fragment="enfoque" class="col-md-5 enfoque">
+            <img th:src="@{/img/reserva.png}" alt="Navaja Barber Studio"/>
+            <div class="p-4">
+                <p class="paso">[[#{login.bienvenida}]]</p>
+                <h4>[[#{recuperar.frase}]]</h4>
+                <small class="text-secondary">[[#{recuperar.texto}]]</small>
+            </div>
+        </div>
+
+        <!-- Formulario para pedir el enlace por correo -->
+        <div th:fragment="solicitar" class="col-md-7 p-4 p-lg-5">
+            <p class="paso">[[#{recuperar.paso1}]]</p>
+            <h5 class="mb-1">[[#{recuperar.subtitulo}]]</h5>
+            <small class="text-secondary">[[#{recuperar.indicacion}]]</small>
+
+            <form th:action="@{/recuperar/enviar}" method="post" class="mt-4">
+                <div class="mb-4">
+                    <label for="correo" class="etiqueta mb-1">[[#{login.correo}]]</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                        <input type="email" id="correo" name="correo" class="form-control"
+                               th:placeholder="#{login.correo.ejemplo}" required autofocus/>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-navaja w-100">
+                    [[#{recuperar.boton}]] <i class="fa-solid fa-paper-plane ms-2"></i>
+                </button>
+            </form>
+            <a th:href="@{/login}" class="d-block text-center text-secondary mt-3 small">
+                <i class="fa-solid fa-arrow-left me-1"></i>[[#{recuperar.volver}]]
+            </a>
+        </div>
+
+        <!-- Formulario para escribir la contrasena nueva -->
+        <div th:fragment="nueva" class="col-md-7 p-4 p-lg-5">
+            <p class="paso">[[#{recuperar.paso2}]]</p>
+            <h5 class="mb-1">[[#{recuperar.nueva}]]</h5>
+            <small class="text-secondary">[[#{recuperar.reglas}]]</small>
+
+            <form th:action="@{/recuperar/guardar}" method="post" class="mt-4">
+                <input type="hidden" name="token" th:value="${token}"/>
+                <div class="mb-3">
+                    <label for="password" class="etiqueta mb-1">[[#{recuperar.password}]]</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="password" name="password" class="form-control" minlength="8" required/>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="confirmar" class="etiqueta mb-1">[[#{recuperar.confirmar}]]</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="confirmar" name="confirmar" class="form-control" minlength="8" required/>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-navaja w-100">
+                    [[#{recuperar.guardar}]] <i class="fa-solid fa-check ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </body>
+</html>

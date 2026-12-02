@@ -25,4 +25,7 @@ public interface CitaRepository extends JpaRepository<Cita, Integer> {
     // Para buscar la cita solo si es del barbero que inicio sesion (HU-16)
     public Optional<Cita> findByIdCitaAndBarberoUsuarioCorreo(Integer idCita, String correo);
     
+    //Citas de una fecha en un estado, para mandar los recordatorios de manana (HU-20)
+    public List<Cita> findByFechaAndEstado(LocalDate fecha, String estado);
+    
 }

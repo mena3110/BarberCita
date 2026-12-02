@@ -58,6 +58,8 @@
                                 [[#{login.boton}]] <i class="fa-solid fa-arrow-right ms-2"></i>
                             </button>
                         </form>
+                        <!-- HU-04: enlace para recuperar la contrasena -->
+                        <a th:href="@{/recuperar}" class="d-block text-center text-secondary mt-3 small">[[#{recuperar.link}]]</a>
                         <small class="d-block text-center text-secondary mt-3">
                             <i class="fa-solid fa-scissors me-1"></i>[[#{login.nota}]]
                         </small>
@@ -66,6 +68,8 @@
             </div>
         </section>
 
+        <!-- HU-04: para mostrar el mensaje cuando se cambia la contrasena -->
+        <section th:replace="~{general/fragmentos :: mostrarToast}" ></section>
         <footer th:replace="~{general/fragmentos ::footer}" ></footer>
     </body>
 </html>
