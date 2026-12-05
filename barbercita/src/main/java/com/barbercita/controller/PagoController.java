@@ -49,7 +49,7 @@ public class PagoController {
         if (cita.isEmpty()) {
             redirectAttributes.addFlashAttribute("error",
                     messageSource.getMessage("pago.error01", null, Locale.getDefault()));
-            return "redirect:/barbero/agenda";
+            return "redirect:/agenda/barbero";
         }
 
         //E l monto se propone con el precio del servicio de la cita
@@ -92,6 +92,6 @@ public class PagoController {
         }
 
         redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));
-        return "redirect:/barbero/agenda";
+        return "redirect:/agenda/barbero";
     }
 }

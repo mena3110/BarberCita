@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+    <header th:replace="~{general/fragmentosAdmin :: headerAdmin}"></header>
+
+    <div class="container mt-4">
+
+        <div th:if="${todoOk}" class="alert alert-success" th:text="${todoOk}"></div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Gestión de Barberos</h2>
+
+            <button class="btn btn-dark"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalBarbero"
+                    onclick="nuevoBarbero()">
+                Nuevo Barbero
+            </button>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4"
+                 th:each="barbero : ${barberos}">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title"
+                            th:text="${barbero.usuario.nombre}">
+                            Nombre del barbero
+                        </h5>
+
+                        <p class="mb-1">
+                            <strong>Correo:</strong>
+                            <span th:text="${barbero.usuario.correo}"></span>
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Teléfono:</strong>
+                            <span th:text="${barbero.usuario.telefono}"></span>
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Especialidad:</strong>
+                            <span th:text="${barbero.especialidad}"></span>
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Estado:</strong>
+
+                            <span th:if="${barbero.activo}"
+                                  class="badge bg-success">Activo</span>
+
+                            <span th:unless="${barbero.activo}"
+                                  class="badge bg-secondary">Inactivo</span>
+                        </p>
+
+                        <strong>Servicios:</strong>
+
+                        <ul>
+                            <li th:each="servicio : ${barbero.servicios}"
+                                th:text="${servicio.nombre}">
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-center gap-2">
+
+                        <button class="btn btn-primary btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalBarbero"
+                                th:data-id="${barbero.idBarbero}"
+                                th:data-nombre="${barbero.usuario.nombre}"
+                                th:data-correo="${barbero.usuario.correo}"
+                                th:data-telefono="${barbero.usuario.telefono}"
+                                th:data-especialidad="${barbero.especialidad}"
+                                th:data-servicios="${#strings.listJoin(barbero.servicios.![idServicio], ',')}"
+                                onclick="editarBarbero(this)">
+                            Editar
+                        </button>
+
+                        <form th:if="${barbero.activo}"
+                              th:action="@{/admin/barbero/desactivar}"
+                              method="post"
+                              onsubmit="return confirm('¿Desea desactivar este barbero?');">
+
+                            <input type="hidden"
+                                   name="idBarbero"
+                                   th:value="${barbero.idBarbero}"/>
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Desactivar
+                            </button>
+                        </form>
+
+                        <form th:unless="${barbero.activo}"
+                              th:action="@{/admin/barbero/activar}"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="idBarbero"
+                                   th:value="${barbero.idBarbero}"/>
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Activar
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12"
+                 th:if="${#lists.isEmpty(barberos)}">
+                <div class="alert alert-info">
+                    Todavía no hay barberos registrados.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section th:replace="~{admin/barbero/fragmentos :: formulario}"></section>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
