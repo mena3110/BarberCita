@@ -72,5 +72,45 @@ public void actualizarEstado(
     cita.setEstado(estado);
 
     citaRepository.save(cita);
+    
+}
+
+
+// Metodo para la agenda general del admin
+
+@Transactional(readOnly = true)
+public List<Cita> getAgendaGeneral(
+        Integer idBarbero,
+        LocalDate fecha) {
+
+    List<Cita> citas;
+
+    if (idBarbero != null && fecha != null) {
+
+        citas = citaRepository
+                .findByBarberoIdBarberoAndFecha(
+                        idBarbero,
+                        fecha);
+
+    } else if (fecha != null) {
+
+        citas = citaRepository
+                .findByFecha(fecha);
+
+    } else if (idBarbero != null) {
+
+        citas = citaRepository
+                .findByBarberoIdBarbero(idBarbero);
+
+    } else {
+
+        citas = citaRepository.findAll();
+    }
+
+    citas.sort(
+            Comparator.comparing(Cita::getFecha)
+                      .thenComparing(Cita::getHora));
+
+    return citas;
 }
 }

@@ -1,8 +1,11 @@
 package com.barbercita.controller;
 
+import com.barbercita.domain.Cita;
+import com.barbercita.repository.BarberoRepository;
 import com.barbercita.service.AgendaService;
 import java.security.Principal;
 import java.time.LocalDate;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,13 +16,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/barbero/agenda")
+@RequestMapping("/agenda")
 public class AgendaController {
 
     private final AgendaService agendaService;
+    private final BarberoRepository barberoRepository;
 
-    @GetMapping
-    public String agenda(
+@GetMapping("/barbero")
+    public String agendaBarbero(
             @RequestParam(required = false) String fecha,
             Principal principal,
             Model model) {
@@ -58,6 +62,52 @@ public class AgendaController {
 
         agendaService.actualizarEstado(idCita, estado);
 
-        return "redirect:/barbero/agenda";
+        return "redirect:/agenda/barbero";
     }
+    
+    
+    // Método para la agenda general del Admin
+    
+@GetMapping("/general")
+public String agendaGeneral(
+        @RequestParam(required = false) Integer idBarbero,
+        @RequestParam(required = false) String fecha,
+        Model model) {
+
+    LocalDate fechaConsulta = null;
+
+    if (fecha != null && !fecha.isBlank()) {
+        fechaConsulta = LocalDate.parse(fecha);
+    }
+
+    List<Cita> citas = agendaService.getAgendaGeneral(
+            idBarbero,
+            fechaConsulta);
+
+    long pendientes = citas.stream()
+            .filter(c -> "Pendiente".equalsIgnoreCase(c.getEstado()))
+            .count();
+
+    long atendidas = citas.stream()
+            .filter(c -> "Atendida".equalsIgnoreCase(c.getEstado()))
+            .count();
+
+    long canceladas = citas.stream()
+            .filter(c -> "Cancelada".equalsIgnoreCase(c.getEstado()))
+            .count();
+
+    model.addAttribute("citas", citas);
+    model.addAttribute("totalCitas", citas.size());
+    model.addAttribute("pendientes", pendientes);
+    model.addAttribute("atendidas", atendidas);
+    model.addAttribute("canceladas", canceladas);
+
+    model.addAttribute("barberos",
+            barberoRepository.findAll());
+
+    model.addAttribute("fechaSeleccionada", fecha);
+    model.addAttribute("barberoSeleccionado", idBarbero);
+
+    return "admin/agenda/listado";
+}
 }

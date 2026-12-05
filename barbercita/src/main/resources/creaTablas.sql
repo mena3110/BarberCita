@@ -1,5 +1,4 @@
-/*
-  Script de creación de base de datos para BarberCita
+/*Script de creación de base de datos para BarberCita
   Este script crea el esquema, tablas, usuarios, y
   carga datos de ejemplo.
 */
@@ -163,18 +162,21 @@ create table token_recuperacion (
 -- --- Ingresamos datos de ejemplo ---
 
 -- Inserción de usuarios (la contraseña de todos es Barber123*, guardada con BCrypt)
-INSERT INTO usuario (nombre,correo,telefono,activo,rol,password) VALUES
-('Carlos Barbero',   'carlos@barbercita.com',   '88881111', true,  'ADMIN',   '$2a$10$pli/uP9DE1op98NrpSVDq.Mm9E7xAbzKxZCf7vhXDL8OX5UbbAvVa'),
-('Luis Barbero',     'luis@barbercita.com',     '88882222', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu'),
-('Catalina Mora',    'catalina@barbercita.com', '88883333', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu'),
-('Cliente Prueba',   'cliente@barbercita.com',  '88884444', true,  'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2'),
-('Cliente Inactivo', 'inactivo@barbercita.com', '88885555', false, 'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2');
+INSERT INTO usuario (nombre,correo,telefono,activo,rol,password,foto) VALUES
+('Carlos Barbero',   'carlos@barbercita.com',   '88881111', true,  'ADMIN',   '$2a$10$pli/uP9DE1op98NrpSVDq.Mm9E7xAbzKxZCf7vhXDL8OX5UbbAvVa',NULL),
+('Luis Barbero',     'luis@barbercita.com',     '88882222', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000002.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953995291&Signature=lBJ3KvNghTUifrL1437CB2r83BiSvQg%2FlCP6aOwaJOnNBPoMf79fioR8upGvTE1SVPXw6Buf%2FwglU%2FcR4ty%2B4y%2F7CzmAkLt6e5%2FNpeY5I8BeS9IIgzgyTaJma8yqhraajaFb8%2FA%2Fws1JjB86EcWSUtxSSbX5Tg7Vsvr2PqNbNKzBPqNq60FfKXysA0tMxBYIZBKaPvQUrAylVWFRyeQKW7K7LfcnffTNwdNmHr6b%2FXsbGGayoY9oacvIAw6Qq19IwdlXYf%2FyIvvi3ESaxYP4UjGcfDuPF98QvJLPkw5ehGkUkn4FoL9zHKU4c3TaWbXN2zSZ1xNfHhNg%2B7%2F1o2MsbQ%3D%3D'),
+('Catalina Mora',    'catalina@barbercita.com', '88883333', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu',NULL),
+('Cliente Prueba',   'cliente@barbercita.com',  '88884444', true,  'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000004.jpg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953994543&Signature=tq%2FWLUHSJkgbzEXuSYwOd%2BVNGd%2BlU1LeB02KUCoG0xgMhueppFMlKCFnb2FkDtK%2BTY5Y6VW3gvCkmF%2FqSedlcARSsNR3ylEPtIw69thLict%2FykIT3PS92%2FRXNy6Wh4K2BPrG%2BleBH12dI7OkkJAXrT0dbhA8isjMb754fgEf4lY1I8KbwYDEWSXGJ6LzumiJDr7m18kdjn%2Bu9N4mdUcfrhuUaY4Amb5mG55v1Jk6laPlSIbILm8CKGXU9xq1lR3X8DJ%2BmTDmVX9FcT1VLpqBzrCjggONzPDK3kwWBow0BvQlRAsZQCYgILH6goJeFj2thmgMqotFeMIQKCycbczlPg%3D%3D'),
+('Cliente Inactivo', 'inactivo@barbercita.com', '88885555', false, 'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2',NULL);
 
 -- Inserción de servicios
 INSERT INTO servicio (nombre,descripcion,precio,duracion_min,imagen_url,activo) VALUES
-('Corte Clasico',      'Corte tradicional para caballero', 5000, 30, '/img/servicios/corte.jpg', true),
-('Perfilado de Barba', 'Perfilado y arreglo de barba',     3500, 20, '/img/servicios/barba.jpg', true),
-('Corte + Barba',      'Paquete completo',                 7500, 50, '/img/servicios/combo.jpg', true);
+('Corte Clasico',      'Corte tradicional para caballero', 5000, 30, 'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000001.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951353120&Signature=vjnuPCpE8YEOdf2SNIigJ%2BPECUeZBjvLcPGNAi%2F%2BuiZNTZxuKaNgXi%2FVhB0ss7JdLNwiZwlKZKZGqs2sGi7oq0vLoaSdTRco897F%2BXDtB0bNmGeNA1XGCYgxhnt8fRKaTqVXiUttd1bwHkduOKOLg%2FHyeAGC1Pw%2F5nx2GXyL%2BBPmFwDLe%2FJPUUN%2BMbgAQtOFGxjAkrkFKSBgPxhDMa1jpu5ms5dgm3JnoSYXVx6S4RGGrDZsl4KiHslNUCfq3IIEht1Zeofj%2Bg9piGeLDRk9l0ElvFU1LzykXxuL79q7aVXBG6e7JvH2hZ9mqckZTU46xquQ2IoGUwbokfSdi9qB9Q%3D%3D', true),
+('Perfilado de Barba', 'Perfilado y arreglo de barba',     3500, 20, 'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000002.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951352991&Signature=ntuWgpZWHAUw3z%2FF%2BQVEihttGj0mSSwDxxS85g0Y2ZzTwJKrXem2rafb92ICKRaulGvBGWVUFwjLfwXegg90CtWM3ypnPsgRNKevoF3DV6gbIToKCUoXSLrrE4vcBB54nmqqto8yVySojzZbaGoCc8kYE%2FbYbEs6h7YcFQpb6mkx78ajDOK224xrpZe0eVIZ8ffX2dM05QrZDXbvSfzdV8SVp6NQsdeBKtfDQ%2BMni6Ti4KPjPnltK%2Bf6P3fKMyKy9QLwhIMP7d%2FI4OH7u9rvDDlnm%2F0V%2BKkI4BMUQKiMBZi4cP5Rv6kZRby%2Bpm1JSnEt16gSoj5kOqs7AVuG4f9%2B5A%3D%3D', true),
+('Corte + Barba',      'Paquete completo',                 7500, 50, 'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000003.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951353210&Signature=A9ICYEVL3mOZdgdFSKTwyoFS6uP3pvPuMUFBQqaMMmRSCqsijkwd%2BxEs0IROq%2B8SMT%2FhLwEt6cbZB%2F2d3BC%2B2X%2BTH33IZM%2FTMa2R4PC9y23UW%2F8MXuGi%2BPFmrUA8m3TVLwOBBz8ZoSmIw6NWDQEt%2FzC0sDDtiozJ15bDgN8dtUoat%2FvxHtV7Q58HowTA0ViyCx3il%2BLJlYDInFCQVBy6CAOxECi7xr96QF0R0y07iVSrD%2FA0SYiix9Evdi6kXo%2BFCD5cufvDsL94oiHLpfxpj7YhoQLn7Cwdo0478XkFcCvkC7KSPAb%2BtBw%2BPPIhQGARLilNLtCI7FN4H4nE%2BYpB%2Bw%3D%3D', true),
+('Tratamiento Facial','Limpieza facial e hidratación profunda en rostro',25000,30,'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000004.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951525502&Signature=UqmzgHhee6%2FSxGgb6rLeKvcLA4NpNpRyaivJS8DsriEzqkuMjRTMT6HOxz1OPzymza6OxVP9URBzjQye7Xr2Xy34L2XYu51dLlAW9jHbHBRvK%2F0NzVlR%2B6OwihRriOROb0txc2gGYpaH6idmQfxAVUMiD45L1fpijiR8dKm%2F5yxq0G%2B4FH5efJvZiO1YDBSrIYgFFig0vvAV8zYBa4tP08Deh48nuYlObHTm3bDFRF0G9KU6nw0zQ1sHIxva2rXFe21xTR%2F7ZMvil6n%2BW3YMnSTOnP6iWrARKd7BE1GsjUI2h1HZYadBI0TntQWkuGkXXJteo%2FraX9dXE2qHPFy7kQ%3D%3D',true),
+('Depilación bellos','Depilación en nariz, orejas y perfilado de barba',18000,30,'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000005.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951353451&Signature=Cv3zkZmIw%2BzCObCjvC8sUknJjvmqDo%2BgKUYOxl7pYbtWzAe2CHf98cio4weRbkWIojQhlKtMlzoaX%2BHU5LPRo73SneRBllO2C%2BolpPD4AsqK0Z7n7Jh%2BGOocaguUjIAzBzJY6PIEayXcbCZnldTGZSaInE6t97J%2BCrOvtzDsYUQ1hNziSQgO4%2FssFYP%2FFWaaemcAYeOcWS4xvchVpi93KClqbGj7gWZ7JEd1aSA6k3ZNFk2yR69gxyp50C0FQD%2FQzf9gKFzYFTnI%2F8aa0rk8WdI913tcjRtJk3UDN5%2FAqPQMrl0aZPA0V2QDpYpL12r7ZogPwKO%2F0PlFe2W7lVseKA%3D%3D',true),
+('Tintura de Barba','Aplicación de color para barba',6000,30,'https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/servicio/img00000000000006.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1951356017&Signature=UcrB7YLJoh0y4iNM%2FbYki%2ByfHOOldOoQJ4wTxF1t1ixrYMd3RWXhhWKkO%2BV2RgotkddapWgrbWPUl2D2mArNga4gORWHZoQpQasq3PciDIZUJVNC4iymPjP%2FuZPlyvu1hyh3cQDgpmL0TVUhaBgg4AIWUx%2BDrcA1kIBYkwhyDQi793fe0OMrIkP3B0wN%2B0dJgyIXGrRk4Vu3Ya7xVRxkeltYMTmnl441VnslxLR%2FoNqDFbxDJMYxXkZXOXjLV9I3%2F0zrWU7bART6bCAZ5T2%2FJlPe0Z2yrE3j8CjSxANaV5fcsJLz9XZY3I7p50fP0vhVAtEnOHsSumhUuzgAAEklCA%3D%3D',true);
 
 -- Inserción de barberos (Luis = barbero 1, Catalina = barbero 2)
 INSERT INTO barbero (id_usuario,especialidad,activo) VALUES
@@ -196,11 +198,37 @@ INSERT INTO horario_barbero (id_barbero,dia_semana,hora_inicio,hora_fin) VALUES
 (2, 3, '09:00:00', '18:00:00');
 
 -- Inserción de citas (las fechas se calculan desde el día en que se corre el script)
-INSERT INTO cita (id_cliente,id_barbero,id_servicio,fecha,hora,estado,observaciones) VALUES
-(4, 1, 1, CURDATE(),                          '09:00:00', 'Pendiente', 'Primera cita'),
-(4, 2, 3, DATE_ADD(CURDATE(), INTERVAL 2 DAY), '10:00:00', 'Pendiente', 'Corte y barba para evento'),
-(4, 1, 1, DATE_SUB(CURDATE(), INTERVAL 7 DAY), '11:00:00', 'Atendida',  NULL),
-(4, 2, 2, DATE_SUB(CURDATE(), INTERVAL 3 DAY), '15:00:00', 'Cancelada', NULL);
+INSERT INTO cita
+(id_cliente,id_barbero,id_servicio,fecha,hora,estado,observaciones)
+VALUES
+
+-- Pendientes futuras
+(4,1,1,DATE_ADD(CURDATE(), INTERVAL 1 DAY),'09:00:00','Pendiente','Primera cita'),
+(4,2,3,DATE_ADD(CURDATE(), INTERVAL 2 DAY),'10:00:00','Pendiente','Corte y barba'),
+(4,1,4,DATE_ADD(CURDATE(), INTERVAL 3 DAY),'11:00:00','Pendiente','Tratamiento facial'),
+(4,2,2,DATE_ADD(CURDATE(), INTERVAL 4 DAY),'14:00:00','Pendiente','Perfilado'),
+(4,1,5,DATE_ADD(CURDATE(), INTERVAL 5 DAY),'15:00:00','Pendiente','Depilación'),
+
+-- Atendidas recientes
+(4,1,1,DATE_SUB(CURDATE(), INTERVAL 1 DAY),'09:00:00','Atendida',NULL),
+(4,2,3,DATE_SUB(CURDATE(), INTERVAL 2 DAY),'10:00:00','Atendida',NULL),
+(4,1,2,DATE_SUB(CURDATE(), INTERVAL 3 DAY),'11:00:00','Atendida',NULL),
+(4,2,6,DATE_SUB(CURDATE(), INTERVAL 4 DAY),'12:00:00','Atendida',NULL),
+(4,1,4,DATE_SUB(CURDATE(), INTERVAL 5 DAY),'13:00:00','Atendida',NULL),
+(4,2,3,DATE_SUB(CURDATE(), INTERVAL 6 DAY),'14:00:00','Atendida',NULL),
+
+-- Canceladas
+(4,1,1,DATE_SUB(CURDATE(), INTERVAL 7 DAY),'09:30:00','Cancelada',NULL),
+(4,2,2,DATE_SUB(CURDATE(), INTERVAL 8 DAY),'10:30:00','Cancelada',NULL),
+(4,1,5,DATE_SUB(CURDATE(), INTERVAL 9 DAY),'11:30:00','Cancelada',NULL),
+(4,2,6,DATE_SUB(CURDATE(), INTERVAL 10 DAY),'15:00:00','Cancelada',NULL),
+
+-- Mes anterior
+(4,1,3,DATE_SUB(CURDATE(), INTERVAL 20 DAY),'09:00:00','Atendida',NULL),
+(4,2,3,DATE_SUB(CURDATE(), INTERVAL 21 DAY),'10:00:00','Atendida',NULL),
+(4,1,1,DATE_SUB(CURDATE(), INTERVAL 22 DAY),'11:00:00','Atendida',NULL),
+(4,2,4,DATE_SUB(CURDATE(), INTERVAL 23 DAY),'13:00:00','Cancelada',NULL),
+(4,1,2,DATE_SUB(CURDATE(), INTERVAL 24 DAY),'14:00:00','Atendida',NULL);
 
 -- Inserción de pagos (solo la cita 3, que ya fue atendida)
 INSERT INTO pago (id_cita,monto,metodo,comprobante,descripcion,fecha) VALUES
