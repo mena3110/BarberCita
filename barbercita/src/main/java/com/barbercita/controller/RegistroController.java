@@ -10,17 +10,26 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import com.barbercita.repository.RolRepository;
 
 @Controller
 public class RegistroController {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
-
-    public RegistroController(UsuarioRepository usuarioRepository,
+    private final RolRepository rolRepository;
+    
+    /*public RegistroController(UsuarioRepository usuarioRepository,
                               PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+    }*/
+    public RegistroController(UsuarioRepository usuarioRepository,
+                              PasswordEncoder passwordEncoder,
+                              RolRepository rolRepository) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.rolRepository = rolRepository;
     }
 
     @GetMapping("/registro")
@@ -84,7 +93,8 @@ public class RegistroController {
         usuario.setCorreo(correo);
         usuario.setTelefono(telefono);
         usuario.setPassword(passwordEncoder.encode(password));
-        usuario.setRol("CLIENTE");
+        //usuario.setRol("CLIENTE");
+        usuario.setRol(rolRepository.findByRol("CLIENTE").orElseThrow());
         usuario.setActivo(true);
         usuario.setFoto(null);
 
