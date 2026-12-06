@@ -230,8 +230,17 @@ VALUES
 (4,2,4,DATE_SUB(CURDATE(), INTERVAL 23 DAY),'13:00:00','Cancelada',NULL),
 (4,1,2,DATE_SUB(CURDATE(), INTERVAL 24 DAY),'14:00:00','Atendida',NULL);
 
--- Inserción de pagos (solo la cita 3, que ya fue atendida)
+-- Inserción de pagos (uno por cada cita atendida, con el precio del servicio)
 INSERT INTO pago (id_cita,monto,metodo,comprobante,descripcion,fecha) VALUES
-(3, 5000, 'Efectivo', NULL, 'Corte Clasico', DATE_SUB(CURDATE(), INTERVAL 7 DAY));
+(6,  5000,  'Efectivo', NULL,       'Corte Clasico',      DATE_SUB(CURDATE(), INTERVAL 1 DAY)),
+(7,  7500,  'SINPE',    'SP-10231', 'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 2 DAY)),
+(8,  3500,  'Efectivo', NULL,       'Perfilado de Barba', DATE_SUB(CURDATE(), INTERVAL 3 DAY)),
+(9,  6000,  'Tarjeta',  'TJ-55812', 'Tintura de Barba',   DATE_SUB(CURDATE(), INTERVAL 4 DAY)),
+(10, 25000, 'SINPE',    'SP-10544', 'Tratamiento Facial', DATE_SUB(CURDATE(), INTERVAL 5 DAY)),
+(11, 7500,  'Efectivo', NULL,       'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 6 DAY)),
+(16, 7500,  'Tarjeta',  'TJ-49160', 'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 20 DAY)),
+(17, 7500,  'Efectivo', NULL,       'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 21 DAY)),
+(18, 5000,  'SINPE',    'SP-10877', 'Corte Clasico',      DATE_SUB(CURDATE(), INTERVAL 22 DAY)),
+(20, 3500,  'Efectivo', NULL,       'Perfilado de Barba', DATE_SUB(CURDATE(), INTERVAL 24 DAY));
 
--- En el avance 3 se agregaran datos para notificacion y token/generacion de password.
+-- Ultimo Avance Proyecto, notificacion y token/generacion de password.

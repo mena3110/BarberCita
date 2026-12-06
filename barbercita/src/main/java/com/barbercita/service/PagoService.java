@@ -12,8 +12,11 @@ import com.barbercita.domain.Cita;
 import com.barbercita.domain.Pago;
 import com.barbercita.repository.CitaRepository;
 import com.barbercita.repository.PagoRepository;
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -78,5 +81,40 @@ public class PagoService {
         cita.get().setEstado("Atendida");
         citaRepository.save(cita.get());
         log.info("Se registro el pago de la cita " + idCita + " por " + pago.getMonto());
+    }
+    
+    // HU-17: pagos de las citas del cliente que inicio sesion
+    @Transactional(readOnly = true)
+    public List<Pago> getPagosCliente(String correo) {
+        return pagoRepository.findByCitaClienteCorreoOrderByFechaDesc(correo);
+    }
+
+    // HU-18: pagos de un rango de fechas, de todos los barberos o solo de uno
+    @Transactional(readOnly = true)
+    public List<Pago> getPagosPeriodo(LocalDate inicio, LocalDate fin, Integer idBarbero) {
+        if (idBarbero == null) {
+            return pagoRepository.findByFechaBetweenOrderByFechaAsc(inicio, fin);
+        }
+        return pagoRepository.findByFechaBetweenAndCitaBarberoIdBarberoOrderByFechaAsc(inicio, fin, idBarbero);
+    }
+
+    // Suma los montos de una lista de pagos (igual que calcularTotal del carrito en tienda)
+    public BigDecimal calcularTotal(List<Pago> pagos) {
+        return pagos.stream()
+                .map(Pago::getMonto)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    // HU-18: total cobrado con cada metodo de pago, en el mismo orden de METODOS
+    public Map<String, BigDecimal> getTotalesPorMetodo(List<Pago> pagos) {
+        Map<String, BigDecimal> totales = new LinkedHashMap<>();
+        // Todos los metodos empiezan en cero para que salgan aunque no tengan pagos
+        for (String metodo : METODOS) {
+            totales.put(metodo, BigDecimal.ZERO);
+        }
+        for (Pago pago : pagos) {
+            totales.put(pago.getMetodo(), totales.get(pago.getMetodo()).add(pago.getMonto()));
+        }
+        return totales;
     }
 }

@@ -29,6 +29,7 @@
                     <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/nosotros}">[[#{plantilla.nosotros}]]</a></li>
                     <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/servicios}">[[#{plantilla.servicios}]]</a></li>
                     <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/cliente/citas}">[[#{plantilla.miscitas}]]</a></li>
+                    <li class="nav-item" sec:authorize="hasRole('CLIENTE')"><a class="nav-link" th:href="@{/cliente/pagos}">[[#{plantilla.mispagos}]]</a></li>
                     <li class="nav-item" sec:authorize="isAnonymous() or hasRole('CLIENTE')"><a class="nav-link" th:href="@{/contacto}">[[#{plantilla.contacto}]]</a></li>
                     <li class="nav-item" sec:authorize="hasRole('CLIENTE')"><a class="nav-link" th:href="@{/perfil}">[[#{plantilla.perfil}]]</a></li>
 
