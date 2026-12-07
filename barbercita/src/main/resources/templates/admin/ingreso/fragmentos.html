@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+<!-- Fragmento #1 filtro por rango de fechas y barbero (opcional) -->
+<section th:fragment="filtro" class="caja-gris p-3 mb-4 d-print-none">
+    <form method="get" th:action="@{/reportes/ingresos}" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label for="fechaInicio" class="form-label">[[#{ingresos.desde}]]</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" class="form-control"
+                   th:value="${fechaInicio}" required/>
+        </div>
+        <div class="col-md-3">
+            <label for="fechaFin" class="form-label">[[#{ingresos.hasta}]]</label>
+            <input type="date" id="fechaFin" name="fechaFin" class="form-control"
+                   th:value="${fechaFin}" required/>
+        </div>
+        <div class="col-md-3">
+            <label for="idBarbero" class="form-label">[[#{ingresos.barbero}]]</label>
+            <select id="idBarbero" name="idBarbero" class="form-select">
+                <option value="">[[#{ingresos.todos}]]</option>
+                <option th:each="b : ${barberos}" th:value="${b.idBarbero}"
+                        th:selected="${b.idBarbero == idBarbero}"
+                        th:text="${b.usuario.nombre}"></option>
+            </select>
+        </div>
+        <div class="col-md-3 text-end">
+            <button type="submit" class="btn btn-navaja px-4">
+                <i class="fa-solid fa-magnifying-glass me-1"></i> [[#{ingresos.consultar}]]
+            </button>
+            <a th:href="@{/reportes/listado}" class="btn btn-outline-dark">[[#{ingresos.verCitas}]]</a>
+        </div>
+    </form>
+</section>
+
+<!-- Fragmento #2 tarjetas con el total cobrado, la cantidad de pagos y el total por metodo -->
+<section th:fragment="resumen" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white h-100">
+            <div class="card-body">
+                <h6 class="text-uppercase">[[#{ingresos.total}]]</h6>
+                <h3 class="fw-bold mb-0">₡[[${#numbers.formatDecimal(totalCobrado, 1, 'POINT', 0, 'COMMA')}]]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted">[[#{ingresos.cantidad}]]</h6>
+                <h3 class="fw-bold mb-0"><i class="fa-solid fa-receipt"></i> [[${totalPagos}]]</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="text-uppercase text-muted text-center">[[#{ingresos.porMetodo}]]</h6>
+                <div class="d-flex justify-content-between border-bottom py-1" th:each="m : ${totalesMetodo}">
+                    <span>[[#{${'pago.metodo.' + m.key}}]]</span>
+                    <span class="fw-bold">₡[[${#numbers.formatDecimal(m.value, 1, 'POINT', 0, 'COMMA')}]]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fragmento #3 detalle de los pagos del periodo -->
+<section th:fragment="detalle" class="caja-gris p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="titulo mb-0">[[#{ingresos.detalle}]]</h5>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-dark d-print-none"
+                th:if="${pagos != null and !pagos.empty}">
+            <i class="fa-solid fa-print"></i> [[#{ingresos.imprimir}]]
+        </button>
+    </div>
+    <div th:if="${pagos == null or pagos.empty}" class="text-secondary">[[#{ingresos.vacio}]]</div>
+    <div class="table-responsive" th:if="${pagos != null and !pagos.empty}">
+        <table class="table table-sm table-striped align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>[[#{ingresos.fecha}]]</th>
+                    <th>[[#{ingresos.cliente}]]</th>
+                    <th>[[#{ingresos.barbero}]]</th>
+                    <th>[[#{ingresos.servicio}]]</th>
+                    <th>[[#{ingresos.metodo}]]</th>
+                    <th class="text-end">[[#{ingresos.monto}]]</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td>[[${#temporals.format(p.fecha, 'dd/MM/yyyy')}]]</td>
+                    <td>[[${p.cita.cliente.nombre}]]</td>
+                    <td>[[${p.cita.barbero.usuario.nombre}]]</td>
+                    <td>[[${p.cita.servicio.nombre}]]</td>
+                    <td>[[#{${'pago.metodo.' + p.metodo}}]]</td>
+                    <td class="text-end">₡[[${#numbers.formatDecimal(p.monto, 1, 'POINT', 0, 'COMMA')}]]</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5" class="text-end fw-bold">[[#{ingresos.total}]]</td>
+                    <td class="text-end fw-bold">₡[[${#numbers.formatDecimal(totalCobrado, 1, 'POINT', 0, 'COMMA')}]]</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</section>

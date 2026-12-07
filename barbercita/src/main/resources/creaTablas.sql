@@ -26,18 +26,44 @@ use barbercita;
 
 -- --- Sección de Creación de Tablas ---
 
+-- Tabla de roles (como lo definimos en el Avance 1: cada usuario tiene un rol)
+create table rol (
+  id_rol INT NOT NULL AUTO_INCREMENT,
+  rol varchar(25) NOT NULL unique,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  primary key (id_rol))
+  ENGINE = InnoDB;
+
 create table usuario (
   id_usuario INT NOT NULL AUTO_INCREMENT,
   nombre VARCHAR(100) NOT NULL,
   correo VARCHAR(100) NOT NULL UNIQUE,
   telefono VARCHAR(20) NULL,
   activo boolean NOT NULL DEFAULT TRUE,
-  rol ENUM('CLIENTE', 'BARBERO', 'ADMIN') NOT NULL DEFAULT 'CLIENTE',
+  id_rol INT NOT NULL,
   password varchar(512),
   foto varchar(1024),
   fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id_usuario))
+  -- PRIMARY KEY (id_usuario))
+  -- ENGINE = InnoDB;
+  PRIMARY KEY (id_usuario),
+  foreign key fk_usuario_rol (id_rol) references rol(id_rol))
+  ENGINE = InnoDB;
+
+-- Tabla de rutas - que rol necesita cada ruta de la aplicacion (para SecurityConfig)
+CREATE TABLE ruta (
+  id_ruta INT NOT NULL AUTO_INCREMENT,
+  ruta VARCHAR(255) NOT NULL,
+  id_rol INT NULL,
+  requiere_rol boolean NOT NULL DEFAULT TRUE,
+  fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CHECK ((requiere_rol = TRUE AND id_rol IS NOT NULL) OR (requiere_rol = FALSE AND id_rol IS NULL)),
+  PRIMARY KEY (id_ruta),
+  UNIQUE (ruta),
+  foreign key fk_ruta_rol (id_rol) references rol(id_rol))
   ENGINE = InnoDB;
 
 -- Tabla de servicios
@@ -161,13 +187,41 @@ create table token_recuperacion (
 
 -- --- Ingresamos datos de ejemplo ---
 
+-- Inserción de roles (1 = ADMIN, 2 = BARBERO, 3 = CLIENTE)
+INSERT INTO rol (rol) VALUES ('ADMIN'), ('BARBERO'), ('CLIENTE');
+
+-- Inserción de rutas que requieren rol
+INSERT INTO ruta (ruta, id_rol) VALUES
+('/admin/**', 1),
+('/agenda/general/**', 1),
+('/reportes/**', 1),
+('/barbero/**', 2),
+('/agenda/barbero', 2),
+('/agenda/cita/**', 2),
+('/cliente/**', 3);
+
+-- Inserción de rutas que no requieren rol (cualquier persona las puede ver)
+INSERT INTO ruta (ruta, requiere_rol) VALUES
+('/', false),
+('/nosotros', false),
+('/contacto', false),
+('/servicios/**', false),
+('/login', false),
+('/registro/**', false),
+('/recuperar/**', false),
+('/acceso_denegado', false),
+('/css/**', false),
+('/js/**', false),
+('/img/**', false),
+('/webjars/**', false);
+
 -- Inserción de usuarios (la contraseña de todos es Barber123*, guardada con BCrypt)
-INSERT INTO usuario (nombre,correo,telefono,activo,rol,password,foto) VALUES
-('Carlos Barbero',   'carlos@barbercita.com',   '88881111', true,  'ADMIN',   '$2a$10$pli/uP9DE1op98NrpSVDq.Mm9E7xAbzKxZCf7vhXDL8OX5UbbAvVa',NULL),
-('Luis Barbero',     'luis@barbercita.com',     '88882222', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000002.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953995291&Signature=lBJ3KvNghTUifrL1437CB2r83BiSvQg%2FlCP6aOwaJOnNBPoMf79fioR8upGvTE1SVPXw6Buf%2FwglU%2FcR4ty%2B4y%2F7CzmAkLt6e5%2FNpeY5I8BeS9IIgzgyTaJma8yqhraajaFb8%2FA%2Fws1JjB86EcWSUtxSSbX5Tg7Vsvr2PqNbNKzBPqNq60FfKXysA0tMxBYIZBKaPvQUrAylVWFRyeQKW7K7LfcnffTNwdNmHr6b%2FXsbGGayoY9oacvIAw6Qq19IwdlXYf%2FyIvvi3ESaxYP4UjGcfDuPF98QvJLPkw5ehGkUkn4FoL9zHKU4c3TaWbXN2zSZ1xNfHhNg%2B7%2F1o2MsbQ%3D%3D'),
-('Catalina Mora',    'catalina@barbercita.com', '88883333', true,  'BARBERO', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu',NULL),
-('Cliente Prueba',   'cliente@barbercita.com',  '88884444', true,  'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000004.jpg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953994543&Signature=tq%2FWLUHSJkgbzEXuSYwOd%2BVNGd%2BlU1LeB02KUCoG0xgMhueppFMlKCFnb2FkDtK%2BTY5Y6VW3gvCkmF%2FqSedlcARSsNR3ylEPtIw69thLict%2FykIT3PS92%2FRXNy6Wh4K2BPrG%2BleBH12dI7OkkJAXrT0dbhA8isjMb754fgEf4lY1I8KbwYDEWSXGJ6LzumiJDr7m18kdjn%2Bu9N4mdUcfrhuUaY4Amb5mG55v1Jk6laPlSIbILm8CKGXU9xq1lR3X8DJ%2BmTDmVX9FcT1VLpqBzrCjggONzPDK3kwWBow0BvQlRAsZQCYgILH6goJeFj2thmgMqotFeMIQKCycbczlPg%3D%3D'),
-('Cliente Inactivo', 'inactivo@barbercita.com', '88885555', false, 'CLIENTE', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2',NULL);
+INSERT INTO usuario (nombre,correo,telefono,activo,id_rol,password,foto) VALUES
+('Carlos Barbero',   'carlos@barbercita.com',   '88881111', true,  '1',   '$2a$10$pli/uP9DE1op98NrpSVDq.Mm9E7xAbzKxZCf7vhXDL8OX5UbbAvVa',NULL),
+('Luis Barbero',     'luis@barbercita.com',     '88882222', true,  '2', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000002.jpeg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953995291&Signature=lBJ3KvNghTUifrL1437CB2r83BiSvQg%2FlCP6aOwaJOnNBPoMf79fioR8upGvTE1SVPXw6Buf%2FwglU%2FcR4ty%2B4y%2F7CzmAkLt6e5%2FNpeY5I8BeS9IIgzgyTaJma8yqhraajaFb8%2FA%2Fws1JjB86EcWSUtxSSbX5Tg7Vsvr2PqNbNKzBPqNq60FfKXysA0tMxBYIZBKaPvQUrAylVWFRyeQKW7K7LfcnffTNwdNmHr6b%2FXsbGGayoY9oacvIAw6Qq19IwdlXYf%2FyIvvi3ESaxYP4UjGcfDuPF98QvJLPkw5ehGkUkn4FoL9zHKU4c3TaWbXN2zSZ1xNfHhNg%2B7%2F1o2MsbQ%3D%3D'),
+('Catalina Mora',    'catalina@barbercita.com', '88883333', true,  '2', '$2a$10$pNYtJEQVN4hELN7ccGWiM.guMpIdBqPXanEMmKleSuVTH4cU2vPwu',NULL),
+('Cliente Prueba',   'cliente@barbercita.com',  '88884444', true,  '3', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2','https://storage.googleapis.com/techshop-a479c.firebasestorage.app/barbercita/usuario/img00000000000004.jpg?GoogleAccessId=firebase-adminsdk-fbsvc@techshop-a479c.iam.gserviceaccount.com&Expires=1953994543&Signature=tq%2FWLUHSJkgbzEXuSYwOd%2BVNGd%2BlU1LeB02KUCoG0xgMhueppFMlKCFnb2FkDtK%2BTY5Y6VW3gvCkmF%2FqSedlcARSsNR3ylEPtIw69thLict%2FykIT3PS92%2FRXNy6Wh4K2BPrG%2BleBH12dI7OkkJAXrT0dbhA8isjMb754fgEf4lY1I8KbwYDEWSXGJ6LzumiJDr7m18kdjn%2Bu9N4mdUcfrhuUaY4Amb5mG55v1Jk6laPlSIbILm8CKGXU9xq1lR3X8DJ%2BmTDmVX9FcT1VLpqBzrCjggONzPDK3kwWBow0BvQlRAsZQCYgILH6goJeFj2thmgMqotFeMIQKCycbczlPg%3D%3D'),
+('Cliente Inactivo', 'inactivo@barbercita.com', '88885555', false, '3', '$2a$10$xWtK6FU52oOq09vkLEhZUutzrRZZ2DIn.osB9EkEgpaFL.EDDpEq2',NULL);
 
 -- Inserción de servicios
 INSERT INTO servicio (nombre,descripcion,precio,duracion_min,imagen_url,activo) VALUES
@@ -230,8 +284,17 @@ VALUES
 (4,2,4,DATE_SUB(CURDATE(), INTERVAL 23 DAY),'13:00:00','Cancelada',NULL),
 (4,1,2,DATE_SUB(CURDATE(), INTERVAL 24 DAY),'14:00:00','Atendida',NULL);
 
--- Inserción de pagos (solo la cita 3, que ya fue atendida)
+-- Inserción de pagos (uno por cada cita atendida, con el precio del servicio)
 INSERT INTO pago (id_cita,monto,metodo,comprobante,descripcion,fecha) VALUES
-(3, 5000, 'Efectivo', NULL, 'Corte Clasico', DATE_SUB(CURDATE(), INTERVAL 7 DAY));
+(6,  5000,  'Efectivo', NULL,       'Corte Clasico',      DATE_SUB(CURDATE(), INTERVAL 1 DAY)),
+(7,  7500,  'SINPE',    'SP-10231', 'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 2 DAY)),
+(8,  3500,  'Efectivo', NULL,       'Perfilado de Barba', DATE_SUB(CURDATE(), INTERVAL 3 DAY)),
+(9,  6000,  'Tarjeta',  'TJ-55812', 'Tintura de Barba',   DATE_SUB(CURDATE(), INTERVAL 4 DAY)),
+(10, 25000, 'SINPE',    'SP-10544', 'Tratamiento Facial', DATE_SUB(CURDATE(), INTERVAL 5 DAY)),
+(11, 7500,  'Efectivo', NULL,       'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 6 DAY)),
+(16, 7500,  'Tarjeta',  'TJ-49160', 'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 20 DAY)),
+(17, 7500,  'Efectivo', NULL,       'Corte + Barba',      DATE_SUB(CURDATE(), INTERVAL 21 DAY)),
+(18, 5000,  'SINPE',    'SP-10877', 'Corte Clasico',      DATE_SUB(CURDATE(), INTERVAL 22 DAY)),
+(20, 3500,  'Efectivo', NULL,       'Perfilado de Barba', DATE_SUB(CURDATE(), INTERVAL 24 DAY));
 
--- En el avance 3 se agregaran datos para notificacion y token/generacion de password.
+-- Ultimo Avance Proyecto, notificacion y token/generacion de password.

@@ -1,6 +1,7 @@
 
 package com.barbercita.service;
 
+import com.barbercita.repository.RolRepository;
 import com.barbercita.domain.Barbero;
 import com.barbercita.domain.Servicio;
 import com.barbercita.domain.Usuario;
@@ -22,6 +23,7 @@ public class BarberoService {
     private final UsuarioRepository usuarioRepository;
     private final ServicioRepository servicioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final RolRepository rolRepository;
 
     @Transactional(readOnly = true)
     public List<Barbero> listar() {
@@ -55,7 +57,8 @@ public class BarberoService {
 
             usuario = new Usuario();
             usuario.setActivo(true);
-            usuario.setRol("BARBERO");
+            //usuario.setRol("BARBERO");
+            usuario.setRol(rolRepository.findByRol("BARBERO").orElseThrow());
             usuario.setPassword(passwordEncoder.encode(password));
 
         } else {
@@ -84,7 +87,8 @@ public class BarberoService {
         usuario.setNombre(nombre.trim());
         usuario.setCorreo(correo.trim().toLowerCase());
         usuario.setTelefono(telefono);
-        usuario.setRol("BARBERO");
+        //usuario.setRol("BARBERO");
+        usuario.setRol(rolRepository.findByRol("BARBERO").orElseThrow());
 
         usuarioRepository.save(usuario);
 

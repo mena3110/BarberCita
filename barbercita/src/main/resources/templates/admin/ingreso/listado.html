@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos ::head}" ></head>
+    <body>
+        <header th:replace="~{general/fragmentos ::header}" ></header>
+
+        <!-- HU-18 Consultar el reporte de ingresos -->
+        <section class="container py-5">
+            <div class="text-center mb-4">
+                <h2 class="titulo">[[#{ingresos.titulo}]]</h2>
+                <small>[[#{ingresos.subtitulo}]]</small>
+            </div>
+            <section th:replace="~{admin/ingreso/fragmentos :: filtro}"></section>
+            <section th:replace="~{admin/ingreso/fragmentos :: resumen}"></section>
+            <section th:replace="~{admin/ingreso/fragmentos :: detalle}"></section>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}" ></section>
+        <footer th:replace="~{general/fragmentos ::footer}" ></footer>
+    </body>
+</html>

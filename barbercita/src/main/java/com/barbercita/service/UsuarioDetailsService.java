@@ -28,7 +28,8 @@ public class UsuarioDetailsService implements UserDetailsService {
 
         //Si no tiene contrasena o rol todavia no puede iniciar sesion
         if (usuario.getPassword() == null || usuario.getPassword().isBlank()
-                || usuario.getRol() == null || usuario.getRol().isBlank()) {
+                // || usuario.getRol() == null || usuario.getRol().isBlank()) {
+                || usuario.getRol() == null) {
             throw new UsernameNotFoundException("El usuario " + correo + " no tiene contrasena o rol");
         }
 
@@ -40,7 +41,8 @@ public class UsuarioDetailsService implements UserDetailsService {
         return User.builder()
                 .username(usuario.getCorreo())
                 .password(usuario.getPassword())
-                .roles(usuario.getRol().toUpperCase())
+                //.roles(usuario.getRol().toUpperCase())
+                .roles(usuario.getRol().getRol())
                 .disabled(!usuario.isActivo())
                 .build();
     }
