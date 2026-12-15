@@ -60,7 +60,7 @@ CREATE TABLE ruta (
   requiere_rol boolean NOT NULL DEFAULT TRUE,
   fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   fecha_modificacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  CHECK ((requiere_rol = TRUE AND id_rol IS NOT NULL) OR (requiere_rol = FALSE AND id_rol IS NULL)),
+ CHECK (id_rol IS NULL OR requiere_rol = TRUE),
   PRIMARY KEY (id_ruta),
   UNIQUE (ruta),
   foreign key fk_ruta_rol (id_rol) references rol(id_rol))
@@ -213,6 +213,7 @@ INSERT INTO ruta (ruta, requiere_rol) VALUES
 ('/css/**', false),
 ('/js/**', false),
 ('/img/**', false),
+('/perfil', true),
 ('/webjars/**', false);
 
 -- Inserción de usuarios (la contraseña de todos es Barber123*, guardada con BCrypt)
