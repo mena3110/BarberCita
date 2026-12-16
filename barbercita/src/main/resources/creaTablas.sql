@@ -213,7 +213,7 @@ INSERT INTO ruta (ruta, requiere_rol) VALUES
 ('/css/**', false),
 ('/js/**', false),
 ('/img/**', false),
-('/perfil', true),
+('/perfil/**', true),
 ('/webjars/**', false);
 
 -- Inserción de usuarios (la contraseña de todos es Barber123*, guardada con BCrypt)
