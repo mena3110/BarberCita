@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<section th:fragment="listado" class="caja-gris p-4">
+    <div th:if="${pagos == null or pagos.empty}" class="text-secondary">[[#{mispagos.vacio}]]</div>
+    <div class="table-responsive" th:if="${pagos != null and !pagos.empty}">
+        <table class="table table-sm align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>[[#{mispagos.fecha}]]</th>
+                    <th>[[#{mispagos.servicio}]]</th>
+                    <th>[[#{mispagos.barbero}]]</th>
+                    <th>[[#{mispagos.metodo}]]</th>
+                    <th>[[#{mispagos.comprobante}]]</th>
+                    <th class="text-end">[[#{mispagos.monto}]]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${pagos}">
+                    <td>[[${#temporals.format(p.fecha, 'dd/MM/yyyy')}]]</td>
+                    <td>[[${p.cita.servicio.nombre}]]</td>
+                    <td>[[${p.cita.barbero.usuario.nombre}]]</td>
+                    <td>[[#{${'pago.metodo.' + p.metodo}}]]</td>
+                    <td>[[${p.comprobante} ?: '-']]</td>
+                    <td class="text-end">₡[[${#numbers.formatDecimal(p.monto, 1, 'POINT', 0, 'COMMA')}]]</td>
+                    <td class="text-end">
+                        <a th:href="@{/cliente/citas/detalle/}+${p.cita.idCita}" class="btn btn-sm btn-outline-dark">
+                            <i class="fa-solid fa-eye"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Fragmento #2 tarjeta con el total pagado y la cantidad de pagos -->
+<section th:fragment="resumen">
+    <div class="caja-beige p-4 mb-4 text-center">
+        <h6 class="titulo mb-2">[[#{mispagos.total}]]</h6>
+        <h3 class="fw-bold mb-3">₡[[${#numbers.formatDecimal(totalPagado, 1, 'POINT', 0, 'COMMA')}]]</h3>
+        <h6 class="titulo mb-1">[[#{mispagos.cantidad}]]</h6>
+        <h4 class="mb-0"><i class="fa-solid fa-receipt me-1"></i> [[${totalPagos}]]</h4>
+    </div>
+    <div class="text-end">
+        <a th:href="@{/cliente/citas}" class="btn btn-navaja px-4">
+            [[#{mispagos.verCitas}]] <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>

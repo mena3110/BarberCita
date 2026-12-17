@@ -19,4 +19,7 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Inte
 
     // Para ordenar las notificaciones enviadas a un usuario de la mas reciente a la mas antigua / se continuara en el avance 3.
     public List<Notificacion> findByUsuarioCorreoOrderByFechaEnvioDesc(String correo);
+    
+    //Para saber si ya se le envio el recordatorio de una cita y no mandarlo dos veces (HU-20)
+    public boolean existsByCitaIdCitaAndEstadoAndDescripcionStartingWith(Integer idCita, String estado, String descripcion);
 }

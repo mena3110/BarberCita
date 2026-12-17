@@ -31,6 +31,7 @@ public class CitaService {
     // Utilizamos los repositorios de cita y pago
     private final CitaRepository citaRepository;
     private final PagoRepository pagoRepository;
+    private final NotificacionService notificacionService;
 
     // El cliente puede cancelar hasta 2 horas antes de la cita
     private static final int HORAS_PARA_CANCELAR = 2;
@@ -93,6 +94,8 @@ public class CitaService {
         cita.get().setEstado("Cancelada");
         citaRepository.save(cita.get());
         log.info("El cliente " + correo + " cancelo la cita " + idCita);
+        //HU-19: se le avisa por correo al cliente y al barbero que se cancelo
+        notificacionService.avisarCita(cita.get(), "cancelada");
     }
 
     // Una cita es proxima si esta pendiente y su fecha y hora todavia no han pasado

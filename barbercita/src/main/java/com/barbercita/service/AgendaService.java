@@ -72,5 +72,53 @@ public void actualizarEstado(
     cita.setEstado(estado);
 
     citaRepository.save(cita);
+    
+}
+
+    // Solo actualiza la cita si pertenece al barbero que inicio sesion
+    @Transactional
+    public void actualizarEstadoBarbero(Integer idCita, String estado, String correo) {
+        Cita cita = citaRepository
+                .findByIdCitaAndBarberoUsuarioCorreo(idCita, correo)
+                .orElseThrow(() -> new IllegalArgumentException("Cita no encontrada"));
+        cita.setEstado(estado);
+        citaRepository.save(cita);
+    }
+// Metodo para la agenda general del admin
+
+@Transactional(readOnly = true)
+public List<Cita> getAgendaGeneral(
+        Integer idBarbero,
+        LocalDate fecha) {
+
+    List<Cita> citas;
+
+    if (idBarbero != null && fecha != null) {
+
+        citas = citaRepository
+                .findByBarberoIdBarberoAndFecha(
+                        idBarbero,
+                        fecha);
+
+    } else if (fecha != null) {
+
+        citas = citaRepository
+                .findByFecha(fecha);
+
+    } else if (idBarbero != null) {
+
+        citas = citaRepository
+                .findByBarberoIdBarbero(idBarbero);
+
+    } else {
+
+        citas = citaRepository.findAll();
+    }
+
+    citas.sort(
+            Comparator.comparing(Cita::getFecha)
+                      .thenComparing(Cita::getHora));
+
+    return citas;
 }
 }

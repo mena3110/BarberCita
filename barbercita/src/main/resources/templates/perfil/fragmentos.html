@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Mi Perfil</title>
+    </head>
+    <body>
+
+        <h2>Mi Perfil</h2>
+
+        <!-- Fragmento Vista del perfil-->
+        <section th:fragment="perfil">
+            <div class="container py-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card shadow-sm">
+                            <div class="card-header">
+                                <h3 class="mb-0">Mi Perfil</h3>
+                            </div>
+                            <div class="card-body">
+                                <form th:action="@{/perfil/actualizar}"
+                                      method="post"
+                                      enctype="multipart/form-data">
+
+                                    <!-- Foto actual -->
+                                    <div class="text-center mb-4">
+                                        <img th:if="${usuario.foto != null}"
+                                             th:src="${usuario.foto}"
+                                             class="img-thumbnail rounded-circle"
+                                             width="400" />
+
+                                    </div>
+                                    <!-- Nueva foto -->
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Foto de perfil
+                                        </label>
+                                        <input type="file"
+                                               name="imagenFile"
+                                               accept="image/*"
+                                               class="form-control">
+                                    </div>
+
+                                    <!-- Nombre -->
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Nombre
+                                        </label>
+                                        <input type="text"
+                                               name="nombre"
+                                               class="form-control"
+                                               th:value="${usuario.nombre}"
+                                               required>
+                                    </div>
+
+                                    <!-- Teléfono -->
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Teléfono
+                                        </label>
+                                        <input type="text"
+                                               name="telefono"
+                                               class="form-control"
+                                               th:value="${usuario.telefono}">
+                                    </div>
+
+                                    <!-- Correo -->
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            Correo electrónico
+                                        </label>
+                                        <input type="email"
+                                               name="correo"
+                                               class="form-control bg-light"
+                                               th:value="${usuario.correo}"
+                                               readonly>
+                                        <div class="form-text">
+                                            El correo no puede modificarse.
+                                        </div>
+                                    </div>
+                                    <!-- Mensajes -->
+                                    <div class="alert alert-success"
+                                         th:if="${success}"
+                                         th:text="${success}">
+                                    </div>
+                                    <div class="alert alert-danger"
+                                         th:if="${error}"
+                                         th:text="${error}">
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-primary">
+                                            Guardar cambios
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>

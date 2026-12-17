@@ -34,3 +34,6 @@ build/
 
 ### Credenciales de Firebase (cada uno las configura localmente) ###
 src/main/resources/firebase/*.json
+
+### Clave del correo (cada uno la configura localmente) ###
+src/main/resources/correo.properties

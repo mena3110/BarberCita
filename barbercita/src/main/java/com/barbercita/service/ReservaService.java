@@ -32,6 +32,7 @@ public class ReservaService {
     private final HorarioBarberoRepository horarioBarberoRepository;
     private final CitaRepository citaRepository;
     private final UsuarioRepository usuarioRepository;
+    private final NotificacionService notificacionService;
 
     //Cada cuantos minutos se ofrece un espacio en la agenda
     private static final int INTERVALO = 30;
@@ -124,5 +125,7 @@ public class ReservaService {
         cita.setEstado("Pendiente");
         citaRepository.save(cita);
         log.info("Se reservo la cita " + cita.getIdCita() + " para " + correoCliente);
+        //HU-19: se le avisa por correo al cliente y al barbero
+        notificacionService.avisarCita(cita, "confirmada");
     }
 }

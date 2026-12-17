@@ -1,3 +1,4 @@
+
 package com.barbercita.controller;
 
 import com.barbercita.domain.Servicio;
@@ -20,7 +21,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/admin/servicio")
-
 public class ServicioController {
 
     private final ServicioService servicioService;
@@ -37,7 +37,6 @@ public class ServicioController {
         return "admin/servicio/listado";
     }
 
-// Ruta para crear o modificar servicios
     @PostMapping("/guardar")
     public String guardar(
             @Valid Servicio servicio,
@@ -75,7 +74,6 @@ public class ServicioController {
 
         return "redirect:/admin/servicio/listado";
     }
-// Ruta para desactivar servicios
 
     @PostMapping("/eliminar")
     public String eliminar(

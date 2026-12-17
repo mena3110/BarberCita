@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos ::head}"></head>
+
+    <body class="fondo-reserva">
+
+        <header th:replace="~{general/fragmentos ::header}"></header>
+
+        <section class="container py-5">
+            <div class="contenedor-login mx-auto">
+
+                <h2 class="titulo text-white mb-4">
+                    [[#{registro.titulo}]]
+                </h2>
+
+                <div class="panel-reserva panel-login p-4 p-lg-5">
+
+                    <p class="paso">[[#{registro.paso}]]</p>
+
+                    <h5 class="mb-1">[[#{registro.subtitulo}]]</h5>
+
+                    <small class="text-secondary">
+                        [[#{registro.indicacion}]]
+                    </small>
+
+                    <div th:if="${error}" class="aviso aviso-error mt-3"
+                         th:text="${#messages.msg(error)}">
+                    </div>
+
+                    <form th:action="@{/registro}" method="post" class="mt-4">
+
+                        <div class="mb-3">
+                            <label for="nombre" class="etiqueta mb-1">
+                                [[#{registro.nombre}]]
+                            </label>
+                            <input type="text" id="nombre" name="nombre"
+                                   class="form-control" maxlength="100" required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="correo" class="etiqueta mb-1">
+                                [[#{registro.correo}]]
+                            </label>
+                            <input type="email" id="correo" name="correo"
+                                   class="form-control" maxlength="100" required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefono" class="etiqueta mb-1">
+                                [[#{registro.telefono}]]
+                            </label>
+                            <input type="tel" id="telefono" name="telefono"
+                                   class="form-control" maxlength="20" required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="etiqueta mb-1">
+                                [[#{registro.password}]]
+                            </label>
+                            <input type="password" id="password" name="password"
+                                   class="form-control" minlength="8" required/>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirmarPassword" class="etiqueta mb-1">
+                                [[#{registro.confirmarPassword}]]
+                            </label>
+                            <input type="password" id="confirmarPassword"
+                                   name="confirmarPassword"
+                                   class="form-control" minlength="8" required/>
+                        </div>
+
+                        <button type="submit" class="btn btn-navaja w-100">
+                            [[#{registro.boton}]]
+                            <i class="fa-solid fa-user-plus ms-2"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <span class="text-secondary">
+                            [[#{registro.tieneCuenta}]]
+                        </span>
+                        <a th:href="@{/login}"
+                           class="fw-bold text-decoration-none">
+                            [[#{registro.iniciarSesion}]]
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer th:replace="~{general/fragmentos ::footer}"></footer>
+
+    </body>
+</html>
+

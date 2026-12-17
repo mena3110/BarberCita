@@ -1,0 +1,189 @@
+<section th:fragment="reporte">
+<!-- sección del título y los filtros de fechas -->
+    <div class="container py-4">
+        <h2>REPORTES</h2>
+        <p class="text-muted">
+            Análisis de citas y servicios realizados
+        </p>
+        <form method="get"
+              th:action="@{/reportes/listado}">
+            <div class="row g-2 justify-content-end mb-4">
+                <div class="col-md-2">
+                    <input type="date"
+                           class="form-control"
+                           name="fechaInicio"
+                           th:value="${fechaInicio}">
+                </div>
+                <div class="col-md-2">
+                    <input type="date"
+                           class="form-control"
+                           name="fechaFin"
+                           th:value="${fechaFin}">
+                </div>
+                <div class="col-auto">
+                    <button type="submit"
+                            class="btn btn-dark">
+                        Consultar
+                    </button>
+                </div>
+            </div>
+        </form>
+         </div>
+<!-- sección de las cards con total de citas, citas pendientes, atendicas y canceladas -->
+        <div class="row justify-content-center g-4 mb-5">
+            <div class="col-lg-2 col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <h6 class="text-uppercase text-muted mb-2">
+                            Total de citas
+                        </h6>
+                        <h1 class="fw-bold"
+                            th:text="${totalCitas}">
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <h6 class="text-uppercase text-warning mb-2">
+                            Pendientes
+                        </h6>
+                        <h1 class="fw-bold text-warning"
+                            th:text="${pendientes}">
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <h6 class="text-uppercase text-success mb-2">
+                            Atendidas
+                        </h6>
+                        <h1 class="fw-bold text-success"
+                            th:text="${atendidas}">
+                        </h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body text-center">
+                        <h6 class="text-uppercase text-secondary mb-2">
+                            Canceladas
+                        </h6>
+                        <h1 class="fw-bold text-secondary"
+                            th:text="${canceladas}">
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- sección de resumen con estadisticas -->
+<div class="row justify-content-between align-items-stretch g-4 mb-4">
+<div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+            <h5 class="card-title mb-4">
+                Servicios más solicitados
+            </h5>
+            <div th:each="servicio : ${serviciosReporte}"
+                 class="mb-3">
+                <div class="d-flex justify-content-between">
+                    <span th:text="${servicio.nombre}">
+                    </span>
+                    <span th:text="${servicio.cantidad}">
+                    </span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar bg-dark"
+                         role="progressbar"
+                         th:style="'width:' + ${servicio.porcentaje} + '%'"
+                         th:text="${servicio.porcentaje} + '%'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+            <h5 class="card-title mb-4">
+                Rendimiento por Barbero
+            </h5>
+            <div th:each="barbero : ${rendimientoReporte}"
+                 class="mb-3">
+                <div class="d-flex justify-content-between">
+                    <span th:text="${barbero.nombre}">
+                    </span>
+                    <span th:text="${barbero.cantidad}">
+                    </span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar bg-secondary"
+                         role="progressbar"
+                         th:style="'width:' + ${barbero.porcentaje} + '%'"
+                         th:text="${barbero.porcentaje} + '%'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+    <div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+            <h5 class="card-title mb-4">
+                Indicadores del período
+            </h5>
+            <div class="mb-3">
+                <small class="text-muted">
+                    Servicio más solicitado
+                </small>
+                <h6 th:text="${servicioTop}">
+                </h6>
+            </div>
+            <div class="mb-3">
+                <small class="text-muted">
+                    Barbero con más citas atendidas
+                </small>
+                <h6 th:text="${barberoTop}">
+                </h6>
+            </div>
+            <div class="mb-3">
+                <small class="text-muted">
+                    Porcentaje de atención
+                </small>
+                <h6 th:text="${porcentajeAtencion + '%'}">
+                </h6>
+            </div>
+            <div>
+                <small class="text-muted">
+                    Porcentaje de cancelación
+                </small>
+                <h6 th:text="${porcentajeCancelacion + '%'}">
+                </h6>
+            </div>
+        </div>
+    </div>
+</div>
+  </div> 
+
+<div class="text-end mt-4">
+
+   <a class="btn btn-success"
+   th:href="@{/reportes/excel(fechaInicio=${fechaInicio},fechaFin=${fechaFin})}">
+    Exportar Excel
+</a>
+
+<a class="btn btn-danger"
+   th:href="@{/reportes/pdf(fechaInicio=${fechaInicio},fechaFin=${fechaFin})}">
+    Exportar PDF
+</a>
+
+</div>
+
+</section>

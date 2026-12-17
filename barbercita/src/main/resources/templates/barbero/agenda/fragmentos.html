@@ -7,7 +7,7 @@
             </p>
             <div class="text-end mb-3">
                 <form method="get"
-                      th:action="@{/barbero/agenda}">
+                      th:action="@{/agenda/barbero}">
                     <input type="date"
                            name="fecha"
                            class="form-control d-inline-block w-auto"
@@ -142,7 +142,7 @@
                         </button>
                     </div>
 
-                   <form th:action="@{/barbero/agenda/cita/actualizarEstado}" method="post">
+                   <form th:action="@{/agenda/cita/actualizarEstado}" method="post">
 
 
                         <input type="hidden"

@@ -1,0 +1,195 @@
+
+<section th:fragment="formulario">
+
+    <div class="modal fade"
+         id="modalBarbero"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <form th:action="@{/admin/barbero/guardar}" method="post">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="tituloModal">
+                            Nuevo Barbero
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden"
+                               id="idBarbero"
+                               name="idBarbero"/>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre completo</label>
+                            <input type="text"
+                                   id="nombre"
+                                   name="nombre"
+                                   class="form-control"
+                                   maxlength="100"
+                                   required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            <input type="email"
+                                   id="correo"
+                                   name="correo"
+                                   class="form-control"
+                                   maxlength="100"
+                                   required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text"
+                                   id="telefono"
+                                   name="telefono"
+                                   class="form-control"
+                                   maxlength="20"/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Especialidad</label>
+                            <input type="text"
+                                   id="especialidad"
+                                   name="especialidad"
+                                   class="form-control"
+                                   maxlength="100"/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" id="labelPassword">
+                                Contraseña
+                            </label>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control"
+                                   minlength="8"/>
+
+                            <small class="text-secondary" id="ayudaPassword">
+                                Mínimo 8 caracteres.
+                            </small>
+                        </div>
+
+                        <hr/>
+
+                        <h6>Servicios que puede realizar</h6>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-2"
+                                 th:each="servicio : ${servicios}">
+
+                                <div class="form-check">
+
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           name="serviciosSeleccionados"
+                                           th:value="${servicio.idServicio}"
+                                           th:id="${'servicio_' + servicio.idServicio}"/>
+
+                                    <label class="form-check-label"
+                                           th:for="${'servicio_' + servicio.idServicio}"
+                                           th:text="${servicio.nombre}">
+                                    </label>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Guardar Barbero
+                        </button>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nuevoBarbero() {
+
+            document.getElementById('tituloModal').textContent =
+                'Nuevo Barbero';
+
+            document.getElementById('idBarbero').value = '';
+            document.getElementById('nombre').value = '';
+            document.getElementById('correo').value = '';
+            document.getElementById('telefono').value = '';
+            document.getElementById('especialidad').value = '';
+            document.getElementById('password').value = '';
+
+            document.getElementById('password').required = true;
+
+            document.getElementById('ayudaPassword').textContent =
+                'Mínimo 8 caracteres.';
+
+            document.querySelectorAll(
+                'input[name="serviciosSeleccionados"]'
+            ).forEach(check => check.checked = false);
+        }
+
+        function editarBarbero(boton) {
+
+            document.getElementById('tituloModal').textContent =
+                'Editar Barbero';
+
+            document.getElementById('idBarbero').value =
+                boton.dataset.id;
+
+            document.getElementById('nombre').value =
+                boton.dataset.nombre;
+
+            document.getElementById('correo').value =
+                boton.dataset.correo;
+
+            document.getElementById('telefono').value =
+                boton.dataset.telefono || '';
+
+            document.getElementById('especialidad').value =
+                boton.dataset.especialidad || '';
+
+            document.getElementById('password').value = '';
+            document.getElementById('password').required = false;
+
+            document.getElementById('ayudaPassword').textContent =
+                'Deje este campo vacío si no desea cambiar la contraseña.';
+
+            const seleccionados = (boton.dataset.servicios || '')
+                .split(',')
+                .filter(id => id !== '');
+
+            document.querySelectorAll(
+                'input[name="serviciosSeleccionados"]'
+            ).forEach(check => {
+                check.checked = seleccionados.includes(check.value);
+            });
+        }
+    </script>
+
+</section>
