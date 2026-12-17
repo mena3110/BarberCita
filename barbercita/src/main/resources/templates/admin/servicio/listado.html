@@ -4,18 +4,20 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
-<head th:replace="~{general/fragmentos :: head}"></head>
+    <head th:replace="~{general/fragmentos :: head}"></head>
 
-<body>
+    <body>
 
-   <header th:replace="~{general/fragmentos :: header}"></header>
-    
-     <section th:replace="~{admin/servicio/fragmentos :: formulario}"></section>
-     
-    <section th:replace="~{admin/servicio/fragmentos :: listado}"></section>
+        <header th:replace="~{general/fragmentos :: header}"></header>
 
-    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <section th:replace="~{admin/servicio/fragmentos :: formulario}"></section>
 
-</body>
+        <section th:replace="~{admin/servicio/fragmentos :: listado}"></section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
 
 </html>

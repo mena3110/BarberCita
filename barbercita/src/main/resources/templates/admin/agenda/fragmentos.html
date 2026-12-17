@@ -163,7 +163,7 @@
                                 data-bs-dismiss="modal">
                         </button>
                     </div>
-                    <form th:action="@{/agenda/cita/actualizarEstado}"method="post">
+                    <form th:action="@{/agenda/general/actualizarEstado}" method="post">
                         <input type="hidden"
                                id="idCitaModal"
                                name="idCita">
@@ -205,11 +205,6 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-
-                            <a id="pagoModal" href="#" class="btn btn-navaja d-none">
-                                <i class="fa-solid fa-cash-register"></i> [[#{agenda.registrarPago}]]
-                            </a>
-
                             <button type="button"
                                     class="btn btn-secondary"
                                     data-bs-dismiss="modal">
@@ -249,11 +244,6 @@
                                     this.dataset.barbero;
                             document.getElementById("estadoModal").value =
                                     this.dataset.estado;
-
-                            // el boton de pago solo se muestra si la cita esta Pendiente
-                            const pago = document.getElementById("pagoModal");
-                            pago.href = this.dataset.pago;
-                            pago.classList.toggle("d-none", this.dataset.estado !== "Pendiente");
                         });
 
                     });

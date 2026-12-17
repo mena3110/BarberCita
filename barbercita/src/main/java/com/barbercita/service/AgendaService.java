@@ -75,7 +75,15 @@ public void actualizarEstado(
     
 }
 
-
+    // Solo actualiza la cita si pertenece al barbero que inicio sesion
+    @Transactional
+    public void actualizarEstadoBarbero(Integer idCita, String estado, String correo) {
+        Cita cita = citaRepository
+                .findByIdCitaAndBarberoUsuarioCorreo(idCita, correo)
+                .orElseThrow(() -> new IllegalArgumentException("Cita no encontrada"));
+        cita.setEstado(estado);
+        citaRepository.save(cita);
+    }
 // Metodo para la agenda general del admin
 
 @Transactional(readOnly = true)

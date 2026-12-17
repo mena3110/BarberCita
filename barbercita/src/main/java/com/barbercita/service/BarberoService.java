@@ -1,4 +1,3 @@
-
 package com.barbercita.service;
 
 import com.barbercita.repository.RolRepository;
@@ -14,6 +13,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.barbercita.domain.HorarioBarbero;
+import com.barbercita.repository.HorarioBarberoRepository;
+import java.time.LocalTime;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +26,7 @@ public class BarberoService {
     private final ServicioRepository servicioRepository;
     private final PasswordEncoder passwordEncoder;
     private final RolRepository rolRepository;
+    private final HorarioBarberoRepository horarioBarberoRepository;
 
     @Transactional(readOnly = true)
     public List<Barbero> listar() {
@@ -98,7 +101,7 @@ public class BarberoService {
 
         barbero.setUsuario(usuario);
         barbero.setEspecialidad(especialidad);
-        
+
         if (nuevo) {
             barbero.setActivo(true);
         }
@@ -118,8 +121,20 @@ public class BarberoService {
             }
         }
 
-        barbero.setServicios(servicios);
+                barbero.setServicios(servicios);
         barberoRepository.save(barbero);
+
+        // Un barbero nuevo empieza con horario de lunes (1) a sabado (6), de 8:00 a 17:00
+        if (nuevo) {
+            for (int dia = 1; dia <= 6; dia++) {
+                HorarioBarbero horario = new HorarioBarbero();
+                horario.setBarbero(barbero);
+                horario.setDiaSemana(dia);
+                horario.setHoraInicio(LocalTime.of(8, 0));
+                horario.setHoraFin(LocalTime.of(17, 0));
+                horarioBarberoRepository.save(horario);
+            }
+        }
     }
 
     @Transactional

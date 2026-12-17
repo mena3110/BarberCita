@@ -10,7 +10,17 @@
         <section class="portada d-flex flex-column justify-content-center align-items-center text-center">
             <h1>[[#{index.titulo}]]</h1>
             <p>[[#{index.texto}]]</p>
-            <a th:href="@{/cliente/reservar}" class="btn btn-navaja px-4 py-2 mt-3">[[#{index.boton}]]</a>
+                        <!-- El boton de reservar solo lo ve el cliente o quien no ha iniciado sesion -->
+            <a sec:authorize="isAnonymous() or hasRole('CLIENTE')"
+               th:href="@{/cliente/reservar}" class="btn btn-navaja px-4 py-2 mt-3">[[#{index.boton}]]</a>
+
+            <!-- El barbero ve un acceso directo a su agenda -->
+            <a sec:authorize="hasRole('BARBERO')"
+               th:href="@{/agenda/barbero}" class="btn btn-navaja px-4 py-2 mt-3">[[#{plantilla.miagenda}]]</a>
+
+            <!-- El administrador ve un acceso directo a la agenda general -->
+            <a sec:authorize="hasRole('ADMIN')"
+               th:href="@{/agenda/general}" class="btn btn-navaja px-4 py-2 mt-3">[[#{plantilla.agendageneral}]]</a>
         </section>
 
         <footer th:replace="~{general/fragmentos ::footer}" ></footer>

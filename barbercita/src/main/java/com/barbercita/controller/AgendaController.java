@@ -55,14 +55,27 @@ public class AgendaController {
         return "barbero/agenda/listado";
     }
 
+    // El barbero solo puede cambiar el estado de SUS citas
     @PostMapping("/cita/actualizarEstado")
     public String actualizarEstado(
+            @RequestParam Integer idCita,
+            @RequestParam String estado,
+            Principal principal) {
+
+        agendaService.actualizarEstadoBarbero(idCita, estado, principal.getName());
+
+        return "redirect:/agenda/barbero";
+    }
+
+    // El admin cambia el estado desde la agenda general (ruta /agenda/general/** = ADMIN)
+    @PostMapping("/general/actualizarEstado")
+    public String actualizarEstadoAdmin(
             @RequestParam Integer idCita,
             @RequestParam String estado) {
 
         agendaService.actualizarEstado(idCita, estado);
 
-        return "redirect:/agenda/barbero";
+        return "redirect:/agenda/general";
     }
     
     

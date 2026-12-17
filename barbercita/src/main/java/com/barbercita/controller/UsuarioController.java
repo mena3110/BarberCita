@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/perfil")
@@ -35,13 +36,14 @@ public class UsuarioController {
        return "perfil/perfil";
     }
 
-    @PostMapping("/actualizar")
+       @PostMapping("/actualizar")
     public String actualizarPerfil(
             @RequestParam String nombre,
             @RequestParam String telefono,
             @RequestParam(required = false)
             MultipartFile imagenFile,
             Authentication authentication,
+            HttpSession session,
             RedirectAttributes redirectAttributes) {
 
         try {
@@ -51,6 +53,14 @@ public class UsuarioController {
                     nombre,
                     telefono,
                     imagenFile);
+
+            // Se actualiza el nombre y la foto que se muestran en el menu
+            Usuario actualizado =
+                    usuarioService.obtenerPorCorreo(
+                            authentication.getName());
+
+            session.setAttribute("usuarioNombre", actualizado.getNombre());
+            session.setAttribute("usuarioFoto", actualizado.getFoto());
 
             redirectAttributes.addFlashAttribute(
                     "success",
