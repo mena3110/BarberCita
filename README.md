@@ -116,8 +116,6 @@ Todos los usuarios tienen la contraseña `Barber123*`
 * HU-12 Actualizar estado de cita
 * HU-13 Gestionar servicios
 * HU-16 Registrar pago de una cita
-
-### Historias pendientes
 * HU-01 Registro de cliente
 * HU-03 Editar perfil
 * HU-04 Recuperar contraseña
